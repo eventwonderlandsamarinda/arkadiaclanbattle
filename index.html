@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Wonderia">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Wonderia Squad Game</title>
+  <style>
+    :root{--bg:#080b18;--panel:#11182d;--panel2:#192342;--gold:#ffc84a;--pink:#ff397e;--cyan:#43dcff;--text:#f5f7ff;--muted:#aab4d1;--green:#53e0a0;--red:#ff6378}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#28366d 0,#11172d 38%,var(--bg) 75%);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+    button,input,select{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.option:active{transform:scale(.98)}button.sending{opacity:.75;cursor:progress}button{cursor:pointer;border:0;border-radius:12px;padding:12px 17px;font-weight:800;background:linear-gradient(135deg,var(--gold),#ff8b36);color:#25152b;box-shadow:0 5px 18px #0005}button.secondary{background:#29375d;color:white;box-shadow:none;border:1px solid #52618c}button.danger{background:#a72e54;color:white}button:disabled{opacity:.4;cursor:not-allowed}
+    .wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}.brand{font-weight:1000;letter-spacing:1.5px;font-size:clamp(20px,4vw,32px);text-shadow:0 3px 0 #8b164e}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px;letter-spacing:2px}
+    .panel{background:linear-gradient(145deg,#18213eeb,#0e1529f2);border:1px solid #53618c66;border-radius:20px;padding:22px;box-shadow:0 16px 50px #0005;margin-bottom:18px}.hero{text-align:center;padding:32px 20px;background:linear-gradient(135deg,#211c49,#351b42 55%,#132d4b);border-color:#ff4e9a88}.hero h1{font-size:clamp(28px,6vw,54px);line-height:1.05;margin:5px 0 12px;text-shadow:0 4px 0 #741c4d}.hero p{color:#d9dff5;max-width:720px;margin:0 auto 18px}
+    h2,h3{margin:0 0 12px}h2{font-size:23px}h3{font-size:17px;color:var(--gold)}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:12px;border-radius:10px;background:#090f20;color:white;border:1px solid #43527d;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}
+    .clan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:14px 0}.clan{display:flex;align-items:center;gap:9px;background:#0b1225;border:1px solid #33436c;border-radius:11px;padding:10px;font-weight:800}.clan input{accent-color:#ffb72e;width:18px;height:18px}.clan.selected{border-color:var(--gold);background:#382b2b}
+    .stat{background:#0a1225;border:1px solid #36466f;border-radius:14px;padding:14px}.stat b{display:block;font-size:25px;color:var(--gold)}.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#25365d;color:#bceeff;font-size:12px;font-weight:800}.gate{padding:16px;border:1px solid #485a8b;border-radius:14px;background:#101a34}.gate strong{color:var(--gold);font-size:20px}
+    .question{font-size:clamp(22px,4vw,34px);font-weight:900;line-height:1.25;margin:18px 0}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.option{background:#202e55;color:white;border:2px solid #4b5d8d;text-align:left;font-size:18px;min-height:70px}.option:focus,.option:hover{border-color:var(--cyan)}.option.chosen{border-color:var(--gold);background:#4a3441}.timer{font-size:clamp(40px,8vw,70px);font-weight:1000;color:var(--gold);text-align:center;font-variant-numeric:tabular-nums}.memory{font-size:clamp(28px,7vw,52px);font-weight:1000;letter-spacing:8px;text-align:center;padding:24px;background:#070d1d;border:1px dashed var(--cyan);border-radius:16px;color:#fff}
+    .rank{display:grid;grid-template-columns:45px 1fr auto;gap:12px;align-items:center;padding:12px;border-bottom:1px solid #344263}.rank:first-child{border-radius:12px;background:#3a2c36}.rank .num{font-size:21px;font-weight:1000;color:var(--gold)}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:10px;background:#182b43;color:#c9edff;margin:12px 0}.error{background:#482235;color:#ffd7df}.success{background:#143d35;color:#caffea}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.qrbox{padding:16px;border:1px dashed #6c7da9;border-radius:12px;word-break:break-all}.footer{text-align:center;color:#7f8baa;padding:22px;font-size:12px}
+    @media(max-width:700px){.wrap{padding:13px}.panel{padding:16px}.split{grid-template-columns:1fr}.options{grid-template-columns:1fr}.top{align-items:flex-start}.clan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  
+    button.clan{color:var(--text);box-shadow:none;text-align:left;width:100%;min-height:52px;font-size:15px}
+    button.clan:disabled{opacity:.35}
+    .cdbox{text-align:center;margin:14px 0;padding:14px;border:1px dashed var(--cyan);border-radius:16px;background:#070d1d}.cdnum{font-size:clamp(54px,12vw,96px);font-weight:1000;color:var(--cyan);line-height:1;font-variant-numeric:tabular-nums}.cdnum.urgent{color:var(--pink)}
+    .bigcode{font-size:clamp(36px,8vw,64px);font-weight:1000;letter-spacing:8px;color:var(--gold);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">WONDERIA <span>SQUAD GAME</span></div><div class="tag">BERSATU • BERJUANG • MENANG BERSAMA</div></div>
+    <div class="row"><button class="secondary hidden" id="installBtn" onclick="installApp()">Pasang Aplikasi</button><span class="pill" id="connection">MENGHUBUNGKAN…</span><button class="secondary hidden" id="navBtn" onclick="renderAdminDash()">Dashboard</button></div>
+  </header>
+  <main id="app"></main>
+  <div class="footer">WONDERLAND SAMARINDA · ONE SQUAD, ONE LEGACY</div>
+</div>
+<script>
+window.addEventListener('error',function(ev){var d=document.createElement('pre');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#400;color:#fff;padding:10px;font:12px monospace;white-space:pre-wrap;max-height:40vh;overflow:auto';d.textContent='ERROR: '+ev.message+' (baris '+ev.lineno+':'+ev.colno+')';(document.body||document.documentElement).appendChild(d)});
+</script>
+<script src="config.js"></script>
+<script src="gas-bridge.js"></script>
+<script>
+const QS=new URLSearchParams(location.search);
+const BOOT={mode:QS.get('mode')==='admin'?'admin':'player',join:String(QS.get('join')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,16)};
+const MODE=BOOT.mode;
+const state={edge:null,boardMode:'gate',boot:null,sessionId:'',sessionName:'',hostToken:'',pin:'',sessions:[],squadId:'',playerKey:'',clanName:'',screen:'',timer:null,poll:null,busy:false,chosen:'',offset:0,lastView:null,memTimeout:null,questionId:'',submittedQuestion:'',memoryQuestion:'',memoryStarted:0,joinOpts:null,pickSquad:'',count:4,selected:[]};
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function releaseBtn(s){return s.status==='READY'?'<button class="secondary" onclick="releaseClan(\''+s.id+'\')">Lepas</button>':'<span></span>'}
+function mineHTML(mine,rank){if(!mine)return '';return '<div class="notice '+(mine.correct?'success':'error')+'">'+(mine.correct?'Jawaban tim BENAR':'Jawaban tim belum tepat')+' · +'+mine.points+' poin'+(mine.bonus?' (bonus kecepatan +'+mine.bonus+')':'')+(rank?' · Peringkat Gate #'+rank:'')+'</div>'}
+function qResultsHTML(rs){if(!rs)return '';return '<div class="small" style="margin-top:8px"><b>Hasil pertanyaan:</b> '+rs.map(function(r){return esc(r.name)+' '+esc(r.answer)+' '+(r.correct?'✓':'✗')+' +'+r.points}).join(' · ')+'</div>'}
+function rpc(fn,...args){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e.message||e)))[fn](...args))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function notify(msg,type='notice'){const el=$('notice');if(el){el.className='notice '+type;el.textContent=msg;el.classList.remove('hidden')}else alert(msg)}
+function setConnection(ok){$('connection').textContent=ok?'TERHUBUNG':'OFFLINE';$('connection').style.color=ok?'#72f0b5':'#ff879b'}
+function fmtClock(t){t=Math.max(0,Math.floor(t));const m=Math.floor(t/60),s=t%60;return m>0?m+':'+String(s).padStart(2,'0'):String(s)}
+const AUTO_GRACE=700;
+function podium(list){return list.slice(0,3).map((x,i)=>`<div class="rank"><div class="num">#${i+1}</div><div><b>${esc(x.name)}</b><div class="small muted">${x.correct} benar</div></div><b>${x.points} pts</b></div>`).join('')||'<div class="muted">Belum ada skor.</div>'}
+function boardHTML(d){const g=Number(d.session.GateNumber)||0;const mode=(state.boardMode==='total'||!g)?'total':'gate';const list=mode==='total'?d.leaderboard:d.gateLeaderboard;
+return `<div class="row" style="margin-bottom:8px"><button class="secondary" onclick="setBoard('gate')">Gate ${g||'-'}</button><button class="secondary" onclick="setBoard('total')">Total</button><span class="pill">${mode==='total'?'KLASEMEN TOTAL':'KLASEMEN GATE '+g}</span></div>`+renderBoard(list)}
+function paintBoards(d){const el=$(MODE==='admin'?'hostBoard':'playerBoard');if(el)el.innerHTML=boardHTML(d)}
+function setBoard(m){state.boardMode=m;if(state.lastView)paintBoards(state.lastView)}
+/* Menjadwalkan refresh tepat saat waktu habis / jeda berakhir, supaya mode otomatis terasa langsung. */
+function scheduleEdge(d){clearTimeout(state.edge);const s=d.session;if(!d.autoOn||s.Status!=='PLAYING')return;const c=d.autoCfg||{countdownSec:10,introSec:10};let at=null;
+if(s.Phase==='QUESTION_ACTIVE'&&d.question)at=Number(s.QuestionStartedAt)+d.question.timeLimit*1000+AUTO_GRACE;
+else if(s.Phase==='QUESTION_CLOSED')at=Number(s.UpdatedAt)+1600;
+else if(s.Phase==='QUESTION_RESULT')at=Number(s.UpdatedAt)+c.countdownSec*1000+50;
+else if(s.Phase==='GATE_INSTRUCTION')at=Number(s.UpdatedAt)+(Number(s.QuestionNumber)===0?c.introSec*1000:1000)+50;
+if(at==null)return;const left=at-nowS();if(left<-5000)return;
+const jitter=MODE==='admin'?Math.random()*150:100+Math.random()*1200;
+state.edge=setTimeout(edgeRefresh,(left>0?left:800)+jitter)}
+async function edgeRefresh(){if(state.busy){state.edge=setTimeout(edgeRefresh,300);return}state.busy=true;try{if(state.screen==='host')await hostRefresh();else if(state.screen==='player')await playerRefresh()}finally{state.busy=false}}
+function nowS(){return Date.now()+(state.offset||0)}
+/* Hitung mundur antar pertanyaan: dihitung dari waktu server (UpdatedAt) sehingga semua perangkat tampil sama. */
+function cdInfo(d){const s=d.session,c=d.autoCfg||{countdownSec:10,introSec:10};if(!d.autoOn||s.Status!=='PLAYING')return null;
+if(s.Phase==='QUESTION_RESULT')return {end:Number(s.UpdatedAt)+c.countdownSec*1000,label:Number(s.QuestionNumber)>=5?'Rekap Gate dalam':'Pertanyaan berikutnya dalam'};
+if(s.Phase==='GATE_INSTRUCTION'&&Number(s.QuestionNumber)===0)return {end:Number(s.UpdatedAt)+c.introSec*1000,label:'Pertanyaan pertama dimulai dalam'};
+return null}
+function cdHTML(d){const i=cdInfo(d);if(!i)return '';return `<div class="cdbox"><div class="small muted">${i.label}</div><div class="cdnum" id="cdNum" data-end="${i.end}">${Math.max(0,Math.ceil((i.end-nowS())/1000))}</div></div>`}
+function cdTick(){const el=$('cdNum');if(!el)return;const left=Math.max(0,Math.ceil((Number(el.dataset.end)-nowS())/1000));el.textContent=left;el.classList.toggle('urgent',left<=3)}
+function startCdTicker(){if(!state.cd)state.cd=setInterval(cdTick,250)}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('installBtn');if(b)b.classList.remove('hidden')});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;const b=$('installBtn');if(b)b.classList.add('hidden')});
+async function installApp(){if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$('installBtn');if(b)b.classList.add('hidden')}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+window.addEventListener('offline',()=>{try{setConnection(false)}catch(e){}});window.addEventListener('online',()=>{try{setConnection(true)}catch(e){}});
+async function init(){try{state.boot=await rpc('getBootstrap');setConnection(true);if(MODE==='admin')renderAdminLogin();else await initPlayer()}catch(e){setConnection(false);$('app').innerHTML='<div class="panel"><h2>Gagal memuat aplikasi</h2><p>'+esc(e.message)+'</p><p class="muted">Muat ulang halaman. Jika baru pertama kali dipakai, pastikan skrip sudah diberi izin (Spreadsheet &amp; Drive) lalu deploy ulang.</p></div>'}}
+function startPolling(){stopPolling();state.poll=setInterval(async()=>{if(state.busy)return;state.busy=true;try{if(state.screen==='host')await hostRefresh();else if(state.screen==='player')await playerRefresh();else if(state.screen==='join2')await refreshClans()}finally{state.busy=false}},2500)}
+function stopPolling(){state.busy=false;clearTimeout(state.edge);clearTimeout(state.memTimeout);if(state.poll)clearInterval(state.poll);if(state.timer)clearInterval(state.timer);state.poll=null;state.timer=null;clearInterval(state.cd);state.cd=null}
+function renderBoard(board){if(!board.length)return '<div class="muted">Belum ada data skor.</div>';return board.map((x,i)=>`<div class="rank"><div class="num">#${i+1}</div><div><b>${esc(x.name)}</b><div class="small muted">${x.correct} benar · ${x.accuracy}% akurasi</div></div><b>${x.points} pts</b></div>`).join('')}
+/* ============ ADMIN ============ */
+const DEFAULT_CFG={gateTime:{1:30,2:60,3:300},auto:false,countdownSec:10,introSec:10};
+function durRow(g,label,t){t=Number(t)||0;return `<div class="field"><label>${label}</label><div class="row"><input id="t${g}m" type="number" min="0" max="30" value="${Math.floor(t/60)}" style="width:90px"><span class="muted">menit</span><input id="t${g}s" type="number" min="0" max="59" value="${t%60}" style="width:90px"><span class="muted">detik</span></div></div>`}
+function settingsHTML(c,live){return `<h3>Waktu menjawab per Gate</h3><div class="grid">${durRow(1,'Gate 1 — Numerix',c.gateTime[1])}${durRow(2,'Gate 2 — Logic',c.gateTime[2])}${durRow(3,'Gate 3 — Memory',c.gateTime[3])}</div>
+<h3 style="margin-top:14px">Mode otomatis</h3><label class="clan" style="cursor:pointer"><input type="checkbox" id="autoMode" ${c.auto?'checked':''} ${live?'onchange="saveHostSettings()"':''}><span>Lanjut otomatis ketika waktu habis</span></label>
+<div class="small muted" style="margin:8px 0">Waktu habis → jawaban otomatis dikunci &amp; skor langsung dihitung → klasemen Gate diperbarui → hitung mundur → pertanyaan berikutnya mulai sendiri. Pergantian Gate tetap manual oleh host.</div>
+<div class="grid"><div class="field"><label>Hitung mundur sebelum pertanyaan berikutnya (detik, 0 = langsung lanjut)</label><input id="cdSec" type="number" min="0" max="120" value="${c.countdownSec}"></div><div class="field"><label>Jeda instruksi Gate (detik)</label><input id="introSec" type="number" min="0" max="300" value="${c.introSec}"></div></div>`}
+function readSettings(){const g=n=>(Number($('t'+n+'m').value)||0)*60+(Number($('t'+n+'s').value)||0);return {gateTime:{1:g(1),2:g(2),3:g(3)},auto:$('autoMode').checked,countdownSec:Number($('cdSec').value)||0,introSec:Number($('introSec').value)||0}}
+function settingsNote(t,bad=false){const el=$('settingsNotice');if(el){el.textContent=t;el.className='notice '+(bad?'error':'success')}}
+async function saveHostSettings(){try{await rpc('saveSessionSettings',state.sessionId,state.hostToken,readSettings());state.lastErr='';settingsNote('Pengaturan disimpan. Durasi berlaku mulai pertanyaan berikutnya; mode otomatis berlaku segera.');hostRefresh()}catch(e){settingsNote(e.message,true)}}
+function hostTick(){const d=state.lastView,el=$('hostTimer');if(!el)return;if(!d||!d.question||d.session.Phase!=='QUESTION_ACTIVE'){el.textContent='';return}el.textContent='⏱ '+fmtClock(d.question.timeLimit-Math.floor((nowS()-Number(d.session.QuestionStartedAt))/1000))}
+function renderAdminLogin(){state.screen='login';$('navBtn').classList.add('hidden');$('app').innerHTML=`<section class="panel hero"><div class="pill">ADMIN</div><h1>PANEL ADMIN</h1><p>Masukkan PIN admin untuk membuat dan mengendalikan sesi.</p><div class="field" style="max-width:320px;margin:12px auto"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN admin" onkeydown="if(event.key==='Enter')adminLogin()"></div><div id="notice" class="notice hidden"></div><button onclick="adminLogin()">MASUK</button></section>`}
+async function adminLogin(){const pin=$('pin').value.trim();try{await rpc('adminLogin',pin);state.pin=pin;renderAdminDash()}catch(e){notify(e.message,'error')}}
+async function renderAdminDash(){stopPolling();state.screen='dash';$('navBtn').classList.remove('hidden');$('app').innerHTML=`<section class="panel hero"><h1 style="font-size:clamp(26px,5vw,40px)">DASHBOARD ADMIN</h1><p>Buat sesi baru atau lanjutkan sesi yang sedang berjalan.</p><button onclick="renderAdmin()">+ BUAT SESI BARU</button></section><div class="panel"><h2>Sesi terbaru</h2><div id="sessionList" class="muted">Memuat…</div></div>`;
+try{state.sessions=await rpc('listSessions',state.pin);$('sessionList').innerHTML=state.sessions.length?state.sessions.map((x,i)=>`<div class="rank" style="grid-template-columns:1fr auto"><div><b>${esc(x.name)}</b> <span class="pill">${esc(x.sessionId)}</span><div class="small muted">${x.clanCount} klan · ${esc(x.status)} · ${esc(x.phase)} · ${new Date(x.createdAt).toLocaleString('id-ID')}</div></div><button onclick="openSession(${i})">BUKA</button></div>`).join(''):'Belum ada sesi.'}catch(e){$('sessionList').textContent=e.message}}
+function openSession(i){const x=state.sessions[i];state.sessionId=x.sessionId;state.sessionName=x.name;state.hostToken=x.hostToken;renderHost()}
+function renderAdmin(){state.screen='admin';state.count=4;state.selected=state.boot.clans.slice(0,4).map(c=>c.id);
+$('app').innerHTML=`<div class="panel"><div class="row"><div><h2>Buat Sesi Permainan</h2><div class="muted">Admin menentukan jumlah dan klan yang akan bertanding.</div></div><span class="pill">MASTER 26 KLAN</span></div>
+<div class="field"><label>Nama sesi</label><input id="sessionName" value="Wonderia Squad Game"></div>
+<div class="field"><label>Jumlah klan yang bermain</label><select id="clanCount" onchange="changeCount(this.value)">${Array.from({length:26},(_,i)=>`<option value="${i+1}" ${i===3?'selected':''}>${i+1} Klan</option>`).join('')}</select></div>
+<div class="row"><b>Pilih tepat <span id="countLabel">4</span> klan</b><span class="pill" id="selectedCount">4 / 4 dipilih</span></div>
+<div class="clan-grid" id="clanGrid">${state.boot.clans.map(c=>`<label class="clan"><input type="checkbox" value="${c.id}" onchange="toggleClan('${c.id}',this.checked)"><span>${esc(c.name)}</span></label>`).join('')}</div>
+${settingsHTML(DEFAULT_CFG,false)}
+<div class="notice">Klan yang tidak dipilih tidak akan muncul di sesi ini. Peserta cukup memasukkan kode sesi lalu memilih klannya.</div>
+<div id="notice" class="notice hidden"></div><div class="actions"><button onclick="createGameSession()">BUAT SESI</button><button class="secondary" onclick="renderAdminDash()">BATAL</button></div></div>`;
+refreshClanChecks()}
+function changeCount(v){state.count=Number(v);$('countLabel').textContent=state.count;state.selected=state.selected.slice(0,state.count);refreshClanChecks()}
+function toggleClan(id,on){if(on){if(state.selected.length>=state.count){notify('Jumlah klan yang dipilih sudah mencapai batas.','error');refreshClanChecks();return}state.selected.push(id)}else state.selected=state.selected.filter(x=>x!==id);refreshClanChecks()}
+function refreshClanChecks(){document.querySelectorAll('#clanGrid input').forEach(x=>{x.checked=state.selected.includes(x.value);x.disabled=!x.checked&&state.selected.length>=state.count;x.closest('label').classList.toggle('selected',x.checked)});$('selectedCount').textContent=`${state.selected.length} / ${state.count} dipilih`}
+async function createGameSession(){if(state.selected.length!==state.count){notify('Pilih tepat '+state.count+' klan.','error');return}try{const r=await rpc('createSession',{name:$('sessionName').value,count:state.count,clanIds:state.selected,settings:readSettings()},state.pin);state.sessionId=r.sessionId;state.sessionName=r.name;state.hostToken=r.hostToken;renderHost()}catch(e){notify(e.message,'error')}}
+function renderHost(){state.screen='host';state.settingsLoaded=false;state.lastErr='';state.lastView=null;$('app').innerHTML=`<div class="panel"><div class="row"><div><h2>Host Control Center</h2><div class="muted">${esc(state.sessionName)}</div></div><span class="pill">ADMIN</span></div><div class="split"><div><div class="qrbox" style="text-align:center"><div class="muted small">KODE SESI UNTUK PESERTA</div><div class="bigcode">${esc(state.sessionId)}</div><div id="shareBox" class="small muted">Memuat link…</div></div><div class="field"><label>Pilih Gate</label><select id="gateSelect"><option value="1">Gate 1 — Numerix</option><option value="2">Gate 2 — Logic</option><option value="3">Gate 3 — Memory</option></select></div><div class="actions"><button onclick="hostStartGate()">MULAI / BUKA GATE</button><button class="secondary" onclick="hostRefresh()">REFRESH</button></div><div id="hostNotice" class="notice hidden"></div></div><div><h3>Klan bergabung <span class="pill" id="hostSquadCount">0/0</span></h3><div id="squadList" class="small muted">Memuat…</div></div></div></div>
+<div class="panel"><div class="row" style="justify-content:space-between"><h2>Kontrol Pertandingan</h2><span class="pill" id="phasePill">LOBBY</span></div><div class="actions"><button onclick="hostStartQuestion()">MULAI PERTANYAAN</button><button class="secondary" onclick="hostCloseQuestion()">TUTUP JAWABAN</button><button class="secondary" onclick="hostReveal()">TAMPILKAN HASIL</button><button class="secondary" onclick="hostAdvance()">LANJUT</button><button onclick="hostFinishGate()">SELESAI GATE</button></div><div id="hostQuestion" class="notice">Belum ada pertanyaan aktif.</div></div>
+<div class="panel"><h2>Pengaturan Waktu & Mode Otomatis</h2><div id="settingsBox">${settingsHTML(DEFAULT_CFG,true)}</div><div class="actions"><button onclick="saveHostSettings()">SIMPAN PENGATURAN</button></div><div id="settingsNotice" class="notice hidden"></div></div>
+<div class="panel"><h2>Live Monitor & Leaderboard</h2><div id="hostBoard">Memuat data…</div></div>`;
+loadShare();hostRefresh();startPolling();state.timer=setInterval(hostTick,500)}
+async function loadShare(){try{const l={playerUrl:location.origin+location.pathname};const url=(l.playerUrl||'')+'?join='+encodeURIComponent(state.sessionId);$('shareBox').innerHTML=`<img alt="QR" width="200" height="200" style="background:#fff;padding:8px;border-radius:12px;margin:10px 0" src="https:\/\/api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(url)}" onerror="this.style.display='none'"><div class="field"><label>Scan QR atau bagikan link peserta</label><input readonly value="${esc(url)}" onclick="this.select()"></div>`}catch(e){$('shareBox').textContent='Link tidak tersedia: '+e.message}}
+async function hostStartGate(){try{await rpc('startGate',state.sessionId,state.hostToken,Number($('gateSelect').value));hostNotice('Gate dibuka. Sampaikan instruksi kepada semua klan.');hostRefresh()}catch(e){hostNotice(e.message,true)}}
+async function hostStartQuestion(){try{const v=await rpc('startQuestion',state.sessionId,state.hostToken);hostNotice('Pertanyaan dimulai. Waktu '+v.timeLimit+' detik.');hostRefresh()}catch(e){hostNotice(e.message,true)}}
+async function hostCloseQuestion(){try{await rpc('closeQuestion',state.sessionId,state.hostToken);hostNotice('Jawaban dikunci dan skor dihitung.');hostRefresh()}catch(e){hostNotice(e.message,true)}}
+async function hostReveal(){try{await rpc('revealQuestionResult',state.sessionId,state.hostToken);hostRefresh()}catch(e){hostNotice(e.message,true)}}
+async function hostAdvance(){try{const r=await rpc('advanceAfterQuestion',state.sessionId,state.hostToken);hostNotice(r.gateComplete?'Semua pertanyaan Gate selesai.':'Siap ke pertanyaan berikutnya.');hostRefresh()}catch(e){hostNotice(e.message,true)}}
+async function hostFinishGate(){try{await rpc('finishGate',state.sessionId,state.hostToken);hostNotice('Status Gate diperbarui.');hostRefresh()}catch(e){hostNotice(e.message,true)}}
+async function releaseClan(id){try{await rpc('releaseSquad',state.sessionId,state.hostToken,id);hostNotice('Klan dilepas. Peserta dapat memilih klan ini lagi.');hostRefresh()}catch(e){hostNotice(e.message,true)}}
+function hostNotice(t,bad=false){const el=$('hostNotice');if(el){el.textContent=t;el.className='notice '+(bad?'error':'success')}}
+async function hostRefresh(){try{const d=await rpc('getSessionView',state.sessionId,state.hostToken,'host','');if(state.screen!=='host')return;
+state.offset=Number(d.serverNow)-Date.now();state.lastView=d;$('phasePill').textContent=d.session.Phase+(d.autoOn?' · OTOMATIS':'');
+if(d.settings&&!state.settingsLoaded){state.settingsLoaded=true;$('settingsBox').innerHTML=settingsHTML(d.settings,true)}
+if(d.settings&&d.settings.lastError&&state.lastErr!==d.settings.lastError){state.lastErr=d.settings.lastError;settingsNote(d.settings.lastError,true);const am=$('autoMode');if(am)am.checked=false}
+const joined=d.squads.filter(s=>s.status==='READY').length;$('hostSquadCount').textContent=joined+'/'+d.totalSquads;
+$('squadList').innerHTML=d.squads.map(s=>`<div class="rank" style="grid-template-columns:1fr auto auto"><div><b>${esc(s.name)}</b><div class="small muted">${s.status==='READY'?'Kapten: '+esc(s.captain||'-'):'Belum bergabung'}</div></div><span class="pill">${s.status==='READY'?'READY':'MENUNGGU'}</span>${releaseBtn(s)}</div>`).join('');
+paintBoards(d);scheduleEdge(d);const cd=cdHTML(d);startCdTicker();$('hostQuestion').innerHTML=(d.question?`<b>Gate ${d.question.gate} · Pertanyaan ${d.question.number}</b> <span class="pill" id="hostTimer"></span><br>${esc(d.question.prompt)}<br><span class="muted">Jawaban masuk: ${d.answerCount}/${joined}</span>${qResultsHTML(d.questionResults)}`:'Belum ada pertanyaan aktif.')+cd}catch(e){hostNotice(e.message,true)}}
+/* ============ PESERTA ============ */
+async function initPlayer(){const raw=store.get('wsg_player');
+if(raw){try{const p=JSON.parse(raw);if(!BOOT.join||BOOT.join===p.sessionId){await rpc('resumeSquad',p.sessionId,p.squadId,p.key);Object.assign(state,{sessionId:p.sessionId,squadId:p.squadId,playerKey:p.key,clanName:p.clanName});renderPlayer();return}}catch(e){store.del('wsg_player')}}
+renderJoin()}
+function renderJoin(){state.screen='join';state.joinOpts=null;state.pickSquad='';stopPolling();
+$('app').innerHTML=`<section class="panel hero"><div class="pill">PESERTA</div><h1>GABUNG<br>PERMAINAN</h1><p>Masukkan kode sesi dari host (atau scan QR), lalu pilih klanmu.</p><div class="field" style="max-width:320px;margin:12px auto"><input id="joinCode" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="KODE SESI" style="text-align:center;font-size:26px;letter-spacing:6px;text-transform:uppercase" value="${esc(BOOT.join||'')}" onkeydown="if(event.key==='Enter')loadClans()"></div><div id="notice" class="notice hidden"></div><button onclick="loadClans()">LANJUT</button></section>`;
+if(BOOT.join)loadClans()}
+async function loadClans(){const code=($('joinCode').value||'').trim().toUpperCase();if(!code){notify('Masukkan kode sesi.','error');return}
+try{state.joinOpts=await rpc('getJoinOptions',code);state.pickSquad='';state.screen='join2';renderClanPicker();startPolling()}catch(e){notify(e.message,'error')}}
+function changeCode(){BOOT.join='';renderJoin()}
+function renderClanPicker(){const o=state.joinOpts;$('app').innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><div><h2>${esc(o.name)}</h2><div class="muted small">Kode sesi: <b>${esc(o.sessionId)}</b></div></div><button class="secondary" onclick="changeCode()">Ganti kode</button></div>
+<div class="field"><label>Nama kapten (opsional)</label><input id="captain" maxlength="40" placeholder="Nama perwakilan klan"></div>
+<h3>Pilih klanmu</h3><div class="clan-grid" id="clanPick"></div><div id="notice" class="notice hidden"></div><div class="actions"><button id="joinBtn" disabled onclick="joinGame()">PILIH KLAN DULU</button></div></div>`;paintClans()}
+function paintClans(){const o=state.joinOpts;if(!o||!$('clanPick'))return;$('clanPick').innerHTML=o.clans.map(c=>`<button class="clan ${state.pickSquad===c.squadId?'selected':''}" ${c.taken?'disabled':''} onclick="pickClan('${c.squadId}')">${esc(c.name)}${c.taken?' <span class="small muted">· terpakai</span>':''}</button>`).join('');
+const sel=o.clans.find(c=>c.squadId===state.pickSquad),b=$('joinBtn');if(b){b.disabled=!sel;b.textContent=sel?'MASUK SEBAGAI '+sel.name:'PILIH KLAN DULU'}}
+function pickClan(id){state.pickSquad=id;paintClans()}
+async function refreshClans(){try{const o=await rpc('getJoinOptions',state.joinOpts.sessionId);if(state.screen!=='join2')return;state.joinOpts=o;const sel=o.clans.find(c=>c.squadId===state.pickSquad);if(state.pickSquad&&(!sel||sel.taken)){state.pickSquad='';notify('Klan yang kamu pilih baru saja dipakai tim lain. Pilih klan lain.','error')}paintClans()}catch(e){}}
+async function joinGame(){const o=state.joinOpts;if(!state.pickSquad)return;const b=$('joinBtn');if(b)b.disabled=true;
+let key='';try{const p=JSON.parse(store.get('wsg_player')||'null');if(p&&p.sessionId===o.sessionId&&p.squadId===state.pickSquad)key=p.key}catch(e){}
+try{const r=await rpc('joinSquad',o.sessionId,state.pickSquad,$('captain').value,0,key);
+Object.assign(state,{sessionId:o.sessionId,squadId:r.squadId,playerKey:r.key,clanName:r.clanName});store.set('wsg_player',JSON.stringify({sessionId:o.sessionId,squadId:r.squadId,key:r.key,clanName:r.clanName}));renderPlayer()}
+catch(e){notify(e.message,'error');if(b)b.disabled=false;refreshClans()}}
+function renderPlayer(){state.screen='player';state.submittedQuestion='';state.questionId='';state.renderedQ='';state.sending=false;$('app').innerHTML=`<div class="panel hero"><span class="pill">KLAN PESERTA</span><h1>${esc(state.clanName)}</h1><p>Diskusikan setiap tantangan bersama. Hanya kapten/perwakilan yang mengirim jawaban tim.</p><div id="playerPhase" class="notice">Menunggu host memulai permainan…</div><div id="playerArea"></div></div><div class="panel"><h2>Leaderboard</h2><div id="playerBoard" class="muted">Menunggu data…</div><div class="actions"><button class="secondary" id="leaveBtn" onclick="leaveClan()">Ganti klan / keluar</button></div></div>`;startPolling();playerRefresh()}
+let leaveArmed=false;
+function leaveClan(){const b=$('leaveBtn');if(!leaveArmed){leaveArmed=true;b.textContent='YAKIN? KLIK LAGI';setTimeout(()=>{leaveArmed=false;const x=$('leaveBtn');if(x)x.textContent='Ganti klan / keluar'},4000);return}
+leaveArmed=false;rpc('leaveSquad',state.sessionId,state.squadId,state.playerKey).catch(()=>{}).then(()=>{store.del('wsg_player');stopPolling();state.squadId='';state.playerKey='';BOOT.join=state.sessionId;renderJoin()})}
+async function playerRefresh(){try{const d=await rpc('getSessionView',state.sessionId,'','player',state.squadId);if(state.screen!=='player')return;state.offset=Number(d.serverNow)-Date.now();state.lastView=d;$('playerPhase').textContent=`${d.session.Phase} · Gate ${d.session.GateNumber||'-'} · Pertanyaan ${d.session.QuestionNumber||'-'}`;paintBoards(d);scheduleEdge(d);renderPlayerArea(d)}catch(e){const x=$('playerPhase');if(x)x.textContent=e.message}}
+function renderPlayerArea(d){const area=$('playerArea');if(!area)return;const p=d.session.Phase,q=d.question;
+if(p==='GATE_INSTRUCTION'){const g=state.boot.gates[d.session.GateNumber-1];area.innerHTML=`<h2>${g.name}</h2><p>${g.instruction}</p>${d.autoOn&&Number(d.session.QuestionNumber)===0?cdHTML(d):'<div class="notice">Bersiaplah. Host akan memulai pertanyaan.</div>'}`;startCdTicker();return}
+if(p==='QUESTION_ACTIVE'&&q){
+if(state.questionId!==q.id){state.questionId=q.id;state.chosen='';state.memoryQuestion='';state.renderedQ='';state.sending=false}
+if(d.answered||state.submittedQuestion===q.id){area.innerHTML='<div class="notice success">Jawaban tim sudah terkirim. Tunggu host menampilkan hasil.</div>';return}
+if(q.type==='MEMORY'&&q.memoryStimulus){
+if(state.memoryQuestion!==q.id){state.memoryQuestion=q.id;state.memoryStarted=Date.now()}
+const observeMs=4000,elapsed=Date.now()-state.memoryStarted;
+if(elapsed<observeMs){area.innerHTML=`<div class="memory">${esc(q.memoryStimulus)}</div><p class="muted">Hafalkan stimulus ini. Tampilan akan hilang sebentar lagi.</p>`;clearTimeout(state.memTimeout);state.memTimeout=setTimeout(()=>{if(state.lastView&&state.screen==='player')renderPlayerArea(state.lastView)},observeMs-elapsed+50);return}
+}
+if(state.sending)return;
+if(state.renderedQ===q.id&&$('submitAnswerBtn')&&$('playerTimer'))return;
+state.renderedQ=q.id;
+area.innerHTML=`<div class="timer" id="playerTimer">${fmtClock(q.timeLimit-Math.floor((nowS()-Number(d.session.QuestionStartedAt))/1000))}</div><div class="question">${esc(q.prompt)}</div><div class="options">${[['A',q.a],['B',q.b],['C',q.c],['D',q.d]].map(([k,v])=>`<button class="option ${state.chosen===k?'chosen':''}" data-k="${k}" onclick="chooseAnswer('${k}')"><b>${k}.</b> ${esc(v)}</button>`).join('')}</div><div class="actions"><button id="submitAnswerBtn" onclick="sendAnswer()" ${state.chosen?'':'disabled'}>KIRIM JAWABAN TIM</button></div><div id="answerMsg" class="notice">Diskusikan, pilih satu jawaban, lalu kirim.</div>`;
+startPlayerTimer(q.timeLimit,Number(d.session.QuestionStartedAt));return}
+if(p==='QUESTION_RESULT'&&q&&q.correct){const mine=(d.questionResults||[]).find(r=>r.squadId===state.squadId),rank=(d.gateLeaderboard||[]).findIndex(x=>x.squadId===state.squadId)+1;
+area.innerHTML=`<h2>Jawaban benar: ${esc(q.correct)}</h2>${mineHTML(mine,rank)}<div class="muted small" style="margin:10px 0 4px">Klasemen Gate ${d.session.GateNumber} saat ini</div>${podium(d.gateLeaderboard||[])}${cdHTML(d)}`;startCdTicker();return}
+if(p==='QUESTION_CLOSED'||p==='QUESTION_RESULT'){area.innerHTML='<h2>Jawaban dikunci</h2><p>Host sedang memproses hasil pertanyaan.</p>';return}
+if(p==='GATE_RESULT'||p==='NEXT_GATE'){area.innerHTML=`<h2>Gate ${d.session.GateNumber} selesai!</h2><div class="muted small" style="margin:6px 0">Juara Gate ${d.session.GateNumber}</div>${podium(d.gateLeaderboard||[])}<p class="muted">Tunggu arahan host untuk melanjutkan.</p>`;return}
+if(p==='FINAL_RESULT'){area.innerHTML=`<h2>PERTANDINGAN SELESAI</h2><div class="muted small" style="margin:6px 0">Juara keseluruhan</div>${podium(d.leaderboard||[])}`;return}
+area.innerHTML='<p>Menunggu host memulai Gate…</p>'}
+function chooseAnswer(k){if(state.sending)return;state.chosen=k;document.querySelectorAll('.option').forEach(b=>b.classList.toggle('chosen',b.dataset.k===k));const btn=$('submitAnswerBtn');if(btn)btn.disabled=false}
+function answerMsg(t,cls){const m=$('answerMsg');if(m){m.textContent=t;m.className='notice '+(cls||'')}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function sendAnswer(){
+if(state.sending)return;
+if(!state.chosen){answerMsg('Pilih jawaban terlebih dahulu.','error');return}
+const qid=state.questionId,ans=state.chosen,btn=$('submitAnswerBtn');
+state.sending=true;
+/* Umpan balik INSTAN: kunci tombol & pilihan, tampilkan status, lalu kirim di latar belakang. */
+if(btn){btn.disabled=true;btn.classList.add('sending');btn.textContent='MENGIRIM…'}
+document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+answerMsg('Mengirim jawaban tim…','');
+let err=null;
+for(let i=0;i<3;i++){
+ try{await rpc('submitAnswer',state.sessionId,state.squadId,ans,state.playerKey);err=null;break}
+ catch(e){err=e;const m=String(e&&e.message||e);
+  if(/sudah mengirim/i.test(m)){err=null;break}               /* sudah masuk di percobaan sebelumnya */
+  if(/habis|tidak sedang|tidak terdaftar|Pilih salah satu/i.test(m))break; /* kesalahan permanen: jangan ulang */
+  if(i<2){answerMsg('Koneksi lambat, mencoba lagi… ('+(i+2)+'/3)','');await sleep(700)}}}
+if(state.questionId!==qid){state.sending=false;return}
+state.sending=false;
+if(!err){state.submittedQuestion=qid;state.chosen='';if(btn){btn.classList.remove('sending');btn.textContent='TERKIRIM ✓'}answerMsg('Jawaban tim berhasil dikirim. Tunggu hasil dari host.','success');return}
+/* Gagal: pulihkan tombol agar bisa dicoba lagi (jika waktu masih ada). */
+document.querySelectorAll('.option').forEach(b=>b.disabled=false);
+if(btn){btn.classList.remove('sending');btn.disabled=false;btn.textContent='KIRIM ULANG JAWABAN'}
+answerMsg((String(err.message||err)||'Gagal mengirim')+' — ketuk KIRIM ULANG.','error')}
+function startPlayerTimer(limit,start){clearInterval(state.timer);const tick=()=>{const left=Math.max(0,limit-Math.floor((nowS()-start)/1000));const el=$('playerTimer');if(el)el.textContent=fmtClock(left);if(left<=0)clearInterval(state.timer)};tick();state.timer=setInterval(tick,250)}
+init();
+</script>
+</body>
+</html>
